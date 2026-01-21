@@ -1,0 +1,516 @@
+/* 
+  Theme: High Horse Professional (Green Edition)
+  Author: Antigravity
+  Version: 2.0 (Clean Slate)
+*/
+
+:root {
+  /* Brand Colors */
+  --color-primary: #39ff14;
+  /* Neon Green */
+  --color-primary-dark: #2abf0f;
+  --color-secondary: #8a2be2;
+  /* Blue Violet */
+  --color-bg-dark: #050505;
+  /* Deepest Black */
+  --color-bg-panel: #111111;
+  /* Panel Black */
+  --color-text-main: #ffffff;
+  --color-text-muted: #aaaaaa;
+
+  /* Layout */
+  --container-width: 1200px;
+  --spacing-unit: 1rem;
+  --header-height: 80px;
+
+  /* Effects */
+  --glow-primary: 0 0 10px rgba(57, 255, 20, 0.5);
+  --border-radius: 8px;
+  --transition: all 0.3s ease;
+}
+
+/* Reset & Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Animated Background Pattern */
+#bg-pattern {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-cannabis-icon {
+  position: absolute;
+  color: var(--color-primary);
+  opacity: 0.03;
+  animation: floatIcon 20s infinite ease-in-out;
+}
+
+@keyframes floatIcon {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.03;
+  }
+
+  50% {
+    transform: translateY(-30px) rotate(10deg);
+    opacity: 0.05;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Outfit', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+h2.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--color-primary);
+  text-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+}
+
+/* --- Components --- */
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 4px;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.btn:hover {
+  background: var(--color-primary);
+  color: #000;
+  box-shadow: 0 0 20px var(--color-primary);
+}
+
+.btn-filled {
+  background: var(--color-primary);
+  color: #000;
+}
+
+.btn-filled:hover {
+  background: transparent;
+  color: var(--color-primary);
+  color: #fff;
+  /* text becomes white on black bg */
+  border-color: #fff;
+}
+
+/* Glass Panel */
+.glass-panel {
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid rgba(57, 255, 20, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+}
+
+/* --- Layout Sections --- */
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: rgba(5, 5, 5, 0.95);
+  border-bottom: 1px solid rgba(57, 255, 20, 0.1);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  width: 90%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.nav-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo Setup */
+.logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo span {
+  color: var(--color-primary);
+}
+
+/* Animated Horse Icon with Joint - PRECISE ALIGNMENT */
+.logo-icon-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+  color: var(--color-primary);
+  filter: drop-shadow(0 0 5px var(--color-primary));
+}
+
+/* Joint Pseudo-Element */
+.logo-icon-wrapper::before {
+  content: '';
+  position: absolute;
+  /* Coordinates relative to the 40x40 wrapper */
+  top: 24px;
+  /* Vertical: mouth level */
+  left: -2px;
+  /* Horizontal: sticking out left */
+  width: 14px;
+  height: 4px;
+  background: #fff;
+  border-left: 4px solid #ff4500;
+  /* Cherry */
+  border-radius: 2px;
+  transform: rotate(15deg);
+  /* Slight angle up */
+  z-index: 10;
+}
+
+/* Smoke Pseudo-Element */
+.logo-icon-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: -8px;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: floatSmoke 2s infinite ease-out;
+}
+
+@keyframes floatSmoke {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-20px) scale(3);
+    opacity: 0;
+  }
+}
+
+/* Navigation */
+.nav-menu {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary);
+}
+
+.nav-icons {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.cart-btn {
+  position: relative;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cart-btn:hover {
+  color: var(--color-primary);
+  transform: scale(1.1);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--color-primary);
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: bold;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile Menu Toggle */
+.mobile-toggle {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
+  /* Fallback color */
+  background: #000;
+  /* Trying to use local generated image, if fails, gradient fallback */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.9));
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+/* Hero Decorative Icons */
+.hero-icons {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 2rem;
+}
+
+.hero-icon {
+  font-size: 4rem;
+  color: var(--color-primary);
+  opacity: 0.8;
+  filter: drop-shadow(0 0 15px var(--color-primary));
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+    filter: drop-shadow(0 0 15px var(--color-primary));
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+    filter: drop-shadow(0 0 30px var(--color-primary));
+  }
+}
+
+.hero h1 {
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(to right, #fff, var(--color-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+}
+
+/* Inventory & Grids */
+section {
+  padding: 5rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  background: var(--color-bg-panel);
+  border: 1px solid #222;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.product-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card-img-container {
+  height: 250px;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fallback for when we don't have Real Images yet */
+.placeholder-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .placeholder-img {
+  transform: scale(1.1);
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.card-price {
+  font-size: 1.25rem;
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  border: 1px solid var(--color-primary);
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .nav-menu {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: #000;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    transition: 0.3s;
+    border-bottom: 1px solid #333;
+  }
+
+  .nav-menu.active {
+    height: auto;
+    padding: 2rem 0;
+  }
+
+  .mobile-toggle {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* Footer */
+footer {
+  background: #000;
+  padding: 4rem 1rem;
+  text-align: center;
+  border-top: 1px solid #222;
+}
