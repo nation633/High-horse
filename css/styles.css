@@ -507,6 +507,104 @@ section {
   }
 }
 
+/* ===== COMPETITIONS ===== */
+.competition-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  border-left: 4px solid var(--color-primary);
+  transition: var(--transition);
+}
+
+.competition-card:hover {
+  border-left-color: var(--color-secondary);
+  transform: translateX(5px);
+}
+
+.competition-content {
+  flex: 1;
+}
+
+.competition-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  color: #000;
+  animation: pulseGlow 3s infinite;
+}
+
+.competition-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--color-primary);
+}
+
+.competition-desc {
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.competition-prize {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: rgba(57, 255, 20, 0.1);
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.competition-timer {
+  text-align: center;
+  min-width: 250px;
+}
+
+.timer-label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  font-family: 'Outfit', sans-serif;
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
 /* Footer */
 footer {
   background: #000;
